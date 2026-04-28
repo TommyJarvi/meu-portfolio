@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><ML Dev/> | Fullstack Developers</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ================= VARIÁVEIS E RESET ================= */
+        :root {
+            --bg-body: #04060f;
+            --bg-card: rgba(15, 17, 30, 0.6);
+            --bg-nav: rgba(4, 6, 15, 0.85);
+            
+            --border-glass: 1px solid rgba(255, 255, 255, 0.08);
+            
+            --color-blue: #00d4ff;
+            --color-purple: #9d4edd;
+            --color-text-main: #ffffff;
+            --color-text-muted: #94a3b8;
+            
+            --gradient-primary: linear-gradient(135deg, var(--color-blue), var(--color-purple));
+            --glow-blue: 0 0 40px rgba(0, 212, 255, 0.3);
+            --glow-purple: 0 0 40px rgba(157, 78, 221, 0.3);
+            
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--color-text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 212, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(157, 78, 221, 0.05) 0%, transparent 50%);
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ================= NAVEGAÇÃO ================= */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--bg-nav);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: var(--border-glass);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-blue);
+            letter-spacing: -0.5px;
+        }
+        
+        .logo span {
+            color: var(--color-purple);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-link {
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--color-text-main);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--color-blue);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .btn-nav {
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .btn-nav:hover {
+            background: var(--color-text-main);
+            color: var(--bg-body);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--color-text-main);
+        }
+
+        /* ================= LAYOUT GLOBAL ================= */
+        section {
+            padding: 100px 2rem 50px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            color: var(--color-blue);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .section-title span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ================= HERO SECTION ================= */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            padding-top: 120px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title span.purple { color: var(--color-purple); }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 90%;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--color-purple);
+            color: white;
+            box-shadow: var(--glow-purple);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(157, 78, 221, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--color-text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--color-text-main);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-3px);
+        }
+
+        .hero-techs {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tech-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: var(--border-glass);
+        }
+
+        .tech-badge i { font-size: 1.2rem; }
+
+        .hero-cards {
+            flex: 1;
+            display: flex;
+            gap: 2rem;
+            position: relative;
+        }
+
+        .dev-profile {
+            flex: 1;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: var(--border-glass);
+            border-radius: var(--radius-lg);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .dev-profile:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .profile-img-wrapper {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .profile-glow {
+            position: absolute;
+            top: -10px; left: -10px; right: -10px; bottom: -10px;
+            border-radius: 50%;
+            z-index: 0;
+            animation: pulseGlow 3s infinite alternate;
+        }
+
+        .matheus .profile-glow {
+            border: 2px solid var(--color-blue);
+            box-shadow: inset 0 0 20px var(--color-blue), 0 0 20px var(--color-blue);
+        }
+
+        .luis .profile-glow {
+            border: 2px solid var(--color-purple);
+            box-shadow: inset 0 0 20px var(--color-purple), 0 0 20px var(--color-purple);
+        }
+
+        .dev-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            position: relative;
+            z-index: 1;
+            background: #1a1a2e; /* Fallback se não tiver imagem */
+        }
+
+        .dev-profile h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .dev-profile p {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-muted);
+            transition: var(--transition);
+            border: var(--border-glass);
+        }
+
+        .social-links a:hover {
+            background: var(--color-text-main);
+            color: var(--bg-body);
+        }
+
+        /* ================= SOBRE ================= */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image-container {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: var(--border-glass);
+        }
+
+        .about-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+        
+        .about-image-container:hover .about-img {
+            transform: scale(1.05);
+            opacity: 1;
+        }
+
+        .glass-badge {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(10, 15, 30, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            border-radius: 12px;
+            border: var(--border-glass);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .glass-badge i {
+            font-size: 2rem;
+            color: #28a745; /* Cor do IFMA */
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--color-blue), rgba(0,212,255,0.1));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -35px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--color-purple);
+            box-shadow: var(--glow-purple);
+        }
+
+        .timeline-year {
+            font-size: 0.9rem;
+            color: var(--color-blue);
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ================= HABILIDADES (SKILLS) ================= */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: var(--border-glass);
+            border-radius: var(--radius-md);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            background: rgba(25, 28, 45, 0.8);
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        .skill-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .skill-card:hover .skill-icon {
+            transform: scale(1.1);
+        }
+
+        .skill-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-text-main);
+        }
+
+        .skill-card p {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Cores originais das tecnologias */
+        .c-html { color: #E34F26; }
+        .c-css { color: #1572B6; }
+        .c-js { color: #F7DF1E; }
+        .c-node { color: #339933; }
+        .c-ex { color: #ffffff; }
+        .c-git { color: #F05032; }
+        .c-figma { color: #F24E1E; }
+        .c-supa { color: #3ECF8E; }
+
+        /* ================= PROJETOS ================= */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: var(--border-glass);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .project-img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.1);
+        }
+
+        .project-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0, 212, 255, 0.2);
+            color: var(--color-blue);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .project-desc {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+
+        .project-tech {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .project-tech span {
+            font-size: 0.75rem;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #ccc;
+        }
+        
+        .project-tech span.t-html { color: #E34F26; }
+        .project-tech span.t-css { color: #1572B6; }
+        .project-tech span.t-js { color: #F7DF1E; }
+        .project-tech span.t-node { color: #339933; }
+
+        .btn-center {
+            display: flex;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        /* ================= CONTATO ================= */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .contact-card {
+            background: var(--bg-card);
+            border: var(--border-glass);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contact-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            object-fit: cover;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .contact-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            width: 100%;
+            justify-content: center;
+            margin-top: auto;
+            padding: 0.8rem;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1ebe57;
+            transform: translateY(-2px);
+        }
+
+        .why-us-list {
+            text-align: left;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .why-us-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        .why-us-list i {
+            color: var(--color-blue);
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            border-top: var(--border-glass);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-socials a {
+            color: var(--color-text-muted);
+            transition: var(--transition);
+        }
+
+        .footer-socials a:hover {
+            color: var(--color-text-main);
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+        }
+
+        /* ================= ANIMAÇÕES ================= */
+        @keyframes pulseGlow {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(1.05); opacity: 1; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ================= RESPONSIVIDADE ================= */
+        @media (max-width: 1024px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 150px; }
+            .hero-desc { margin: 0 auto 2.5rem; }
+            .hero-buttons { justify-content: center; }
+            .hero-techs { justify-content: center; }
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--bg-body);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 3rem;
+                transition: var(--transition);
+            }
+            .nav-menu.active { left: 0; }
+            .hamburger { display: block; }
+            .btn-nav { display: none; } /* Oculta no mobile para espaço */
+            
+            .hero-title { font-size: 2.8rem; }
+            .hero-cards { flex-direction: column; width: 100%; }
+            .about-grid { grid-template-columns: 1fr; }
+            section { padding: 80px 1.5rem 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="nav-container">
+            <a href="#home" class="logo"><ML Dev/></a>
+            
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#sobre" class="nav-link">Sobre</a></li>
+                <li><a href="#habilidades" class="nav-link">Habilidades</a></li>
+                <li><a href="#projetos" class="nav-link">Projetos</a></li>
+                <li><a href="#contato" class="nav-link">Contato</a></li>
+            </ul>
+
+            <a href="#contato" class="btn-nav">
+                Vamos Conversar <i class="fas fa-rocket"></i>
+            </a>
+
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero reveal">
+        <div class="hero-content">
+            <span class="section-tag"><i class="fas fa-circle" style="font-size: 8px; vertical-align: middle;"></i> DESENVOLVEDORES FULLSTACK</span>
+            <h1 class="hero-title">Matheus <span class="purple">&</span> Luis</h1>
+            <p class="hero-desc">Transformamos ideias em experiências digitais incríveis. Desenvolvedores apaixonados por código limpo, design moderno e soluções que fazem a diferença. Do front-end ao back-end.</p>
+            
+            <div class="hero-buttons">
+                <a href="#projetos" class="btn btn-primary">Ver Projetos <i class="fas fa-arrow-right"></i></a>
+                <a href="#contato" class="btn btn-outline">Entrar em Contato <i class="far fa-envelope"></i></a>
+            </div>
+
+            <div class="hero-techs">
+                <div class="tech-badge"><i class="fab fa-html5 c-html"></i> HTML5</div>
+                <div class="tech-badge"><i class="fab fa-css3-alt c-css"></i> CSS3</div>
+                <div class="tech-badge"><i class="fab fa-js c-js"></i> JavaScript</div>
+                <div class="tech-badge"><i class="fab fa-node-js c-node"></i> Node.js</div>
+                <div class="tech-badge"><i class="fas fa-bolt c-supa"></i> Supabase</div>
+            </div>
+        </div>
+
+        <div class="hero-cards">
+            <div class="dev-profile matheus">
+                <div class="profile-img-wrapper">
+                    <div class="profile-glow"></div>
+                    <img src="img/matheus.jpg" alt="Matheus" class="dev-img">
+                </div>
+                <h3>Matheus dos Santos Souza</h3>
+                <p>Especialista em interfaces intuitivas e UX/UI Design</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/5599984922856"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="dev-profile luis">
+                <div class="profile-img-wrapper">
+                    <div class="profile-glow"></div>
+                    <img src="img/luis.jpg" alt="Luis" class="dev-img">
+                </div>
+                <h3>Luis Ricardo Santos da Silva</h3>
+                <p>Mestre em soluções fullstack e arquitetura de sistemas</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/5586981703964"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="reveal">
+        <div class="section-header">
+            <span class="section-tag">SOBRE NÓS</span>
+            <h2 class="section-title">Nossa <span>Jornada</span> de Crescimento</h2>
+            <p style="color: var(--color-text-muted); margin-top: 1rem;">Desde 2022, trilhamos juntos uma jornada de aprendizado constante.</p>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-image-container">
+                <img src="img/ifma.png" alt="IFMA Campus Timon" class="about-img">
+                <div class="glass-badge">
+                    <i class="fas fa-school"></i>
+                    <div>
+                        <h4 style="margin: 0; font-size: 1rem;">IFMA Campus Timon</h4>
+                        <p style="margin: 0; font-size: 0.8rem; color: #ccc;">Técnico em Informática</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2022</div>
+                    <h3 class="timeline-title">Início da Jornada</h3>
+                    <p class="timeline-desc">Primeiros contatos com lógica de programação, HTML, CSS e JavaScript puros.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2023</div>
+                    <h3 class="timeline-title">Evolução Back-end</h3>
+                    <p class="timeline-desc">Domínio de Node.js, Express e integração de bancos de dados em projetos fullstack.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2024</div>
+                    <h3 class="timeline-title">Destaque & Projetos Reais</h3>
+                    <p class="timeline-desc">Desenvolvimento do Sistema de Reservas Fullstack e construção de portfólio robusto.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2025</div>
+                    <h3 class="timeline-title">Futuro & Inovação</h3>
+                    <p class="timeline-desc">Foco em freelances, novas oportunidades de mercado e aprimoramento contínuo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="habilidades" class="reveal">
+        <div class="section-header">
+            <span class="section-tag">NOSSAS HABILIDADES</span>
+            <h2 class="section-title">Tecnologias que <span>Dominamos</span></h2>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="fab fa-html5 skill-icon c-html"></i>
+                <h3>HTML5</h3>
+                <p>Semântica moderna e acessível</p>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-css3-alt skill-icon c-css"></i>
+                <h3>CSS3</h3>
+                <p>Animações e layouts responsivos</p>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-js skill-icon c-js"></i>
+                <h3>JavaScript</h3>
+                <p>Interatividade e lógica avançada</p>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-node-js skill-icon c-node"></i>
+                <h3>Node.js</h3>
+                <p>Backend robusto e escalável</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-server skill-icon c-ex"></i>
+                <h3>Express</h3>
+                <p>APIs RESTful performáticas</p>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-github skill-icon c-git"></i>
+                <h3>Git & GitHub</h3>
+                <p>Controle de versão profissional</p>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-figma skill-icon c-figma"></i>
+                <h3>Figma</h3>
+                <p>Design de interfaces modernas</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-bolt skill-icon c-supa"></i>
+                <h3>Supabase</h3>
+                <p>Banco de dados em tempo real</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projetos" class="reveal">
+        <div class="section-header">
+            <span class="section-tag">NOSSOS PROJETOS</span>
+            <h2 class="section-title">Soluções <span>Reais</span>, Resultados Reais</h2>
+        </div>
+
+        <div class="projects-grid">
+            <div class="project-card" style="border-color: rgba(0, 212, 255, 0.3);">
+                <div class="project-img-wrapper">
+                    <div class="project-badge"><i class="fas fa-star"></i> Principal</div>
+                    <img src="img/mesas.png" alt="Sistema de Reserva de Mesa" class="project-img">
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Sistema de Reserva de Mesa</h3>
+                    <p class="project-desc">Fullstack completo com login seguro, dashboard admin intuitivo, reservas em tempo real e sistema de notificações.</p>
+                    <div class="project-tech">
+                        <span class="t-html">HTML/CSS</span>
+                        <span class="t-js">JS</span>
+                        <span class="t-node">Node.js</span>
+                        <span>Supabase</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img-wrapper">
+                    <img src="img/barbearia.png" alt="Barbearia" class="project-img">
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Página de Barbearia</h3>
+                    <p class="project-desc">Landing page moderna e atrativa com sistema de agendamento integrado e galeria de cortes.</p>
+                    <div class="project-tech">
+                        <span class="t-html">HTML</span>
+                        <span class="t-css">CSS</span>
+                        <span class="t-js">JS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img-wrapper">
+                    <img src="img/pizzaria.png" alt="Pizzaria" class="project-img">
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Página de Pizzaria</h3>
+                    <p class="project-desc">Site completo para delivery com cardápio interativo e simulação de sistema de pedidos.</p>
+                    <div class="project-tech">
+                        <span class="t-html">HTML</span>
+                        <span class="t-css">CSS</span>
+                        <span class="t-js">JS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img-wrapper">
+                    <img src="img/gamer.png" alt="Lojinha de Jogos" class="project-img">
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Lojinha de Jogos</h3>
+                    <p class="project-desc">E-commerce temático com carrinho de compras, filtros dinâmicos e checkout simulado.</p>
+                    <div class="project-tech">
+                        <span class="t-html">HTML</span>
+                        <span class="t-css">CSS</span>
+                        <span class="t-js">JS</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-img-wrapper">
+                    <img src="img/loja de hardware.png" alt="Loja de Hardware" class="project-img">
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Loja de Hardware</h3>
+                    <p class="project-desc">Loja virtual com categorias organizadas, busca avançada e layout imersivo voltado ao público gamer.</p>
+                    <div class="project-tech">
+                        <span class="t-html">HTML</span>
+                        <span class="t-css">CSS</span>
+                        <span class="t-js">JS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="btn-center">
+            <a href="#" class="btn btn-outline">Ver Todos os Projetos <i class="fas fa-external-link-alt"></i></a>
+        </div>
+    </section>
+
+    <section id="contato" class="reveal" style="margin-bottom: 50px;">
+        <div class="section-header">
+            <span class="section-tag">VAMOS TRABALHAR JUNTOS?</span>
+            <h2 class="section-title">Pronto para o <span>Próximo Projeto</span></h2>
+            <p style="color: var(--color-text-muted); margin-top: 1rem;">Tem uma ideia em mente? Vamos conversar e transformar sua ideia em realidade!</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <img src="img/matheus.jpg" alt="Matheus" class="contact-avatar">
+                <h3>Matheus dos Santos Souza</h3>
+                <div class="contact-info">
+                    <i class="fas fa-envelope" style="color: var(--color-blue);"></i> souza.matheus@acad.ifma.edu.br
+                </div>
+                <div class="contact-info">
+                    <i class="fab fa-whatsapp" style="color: #25D366;"></i> (99) 98492-2856
+                </div>
+                <a href="https://wa.me/5599984922856" class="btn btn-whatsapp">
+                    Enviar WhatsApp <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+
+            <div class="contact-card">
+                <img src="img/luis.jpg" alt="Luis" class="contact-avatar">
+                <h3>Luis Ricardo Santos da Silva</h3>
+                <div class="contact-info">
+                    <i class="fas fa-envelope" style="color: var(--color-purple);"></i> r.luis@acad.ifma.edu.br
+                </div>
+                <div class="contact-info">
+                    <i class="fab fa-whatsapp" style="color: #25D366;"></i> (86) 98170-3964
+                </div>
+                <a href="https://wa.me/5586981703964" class="btn btn-whatsapp">
+                    Enviar WhatsApp <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+
+            <div class="contact-card" style="align-items: flex-start; background: rgba(0, 212, 255, 0.02);">
+                <h3 style="margin-bottom: 0.5rem;">Por que trabalhar conosco?</h3>
+                <ul class="why-us-list">
+                    <li><i class="fas fa-check-circle"></i> Criatividade sem limites</li>
+                    <li><i class="fas fa-check-circle"></i> Solução rápida de problemas</li>
+                    <li><i class="fas fa-check-circle"></i> Sinergia e trabalho em equipe</li>
+                    <li><i class="fas fa-check-circle"></i> Foco total em resultados</li>
+                    <li><i class="fas fa-check-circle"></i> Design moderno e UI/UX</li>
+                </ul>
+                <div style="margin-top: auto; align-self: center; font-size: 3rem; color: var(--color-blue); text-shadow: var(--glow-blue);">
+                    <i class="fas fa-gem"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo">&lt;ML Dev/&gt;</div>
+        <div class="footer-socials">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p class="copyright">&copy; 2026 Matheus & Luis. Todos os direitos reservados. Feito com <i class="fas fa-heart" style="color: #ff4757;"></i> e muito <i class="fas fa-mug-hot" style="color: #ffa502;"></i>.</p>
+    </footer>
+
+    <script>
+        // Menu Mobile Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const isIconMenu = navMenu.classList.contains('active');
+            hamburger.innerHTML = isIconMenu ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // Fechar menu mobile ao clicar num link
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Efeito Navbar ao rolar (Glassmorphism mais opaco)
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(4, 6, 15, 0.95)';
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.5)';
+            } else {
+                header.style.background = 'rgba(4, 6, 15, 0.85)';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Scroll Animation (Revelar elementos conforme o scroll)
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100; // distância para ativar
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Chama logo no carregamento
+
+        // Highlight Menu Link on Scroll
+        const sections = document.querySelectorAll("section");
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach((link) => {
+                link.classList.remove("active");
+                if (link.getAttribute("href").includes(current)) {
+                    link.classList.add("active");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
